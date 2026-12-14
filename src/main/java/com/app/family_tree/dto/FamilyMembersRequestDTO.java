@@ -17,7 +17,7 @@ public class FamilyMembersRequestDTO {
 
     private Long familyId;
     private String fatherId;
-    private String motherID;
+    private String motherId;
 
     private Set<String> spouseIds;
 
@@ -93,12 +93,12 @@ public class FamilyMembersRequestDTO {
         this.fatherId = fatherId;
     }
 
-    public String getMotherID() {
-        return motherID;
+    public String getMotherId() {
+        return motherId;
     }
 
-    public void setMotherID(String motherID) {
-        this.motherID = motherID;
+    public void setMotherID(String motherId) {
+        this.motherId = motherId;
     }
 
     public Set<String> getSpouseIds() {

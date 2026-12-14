@@ -2,6 +2,7 @@ package com.app.family_tree.controller;
 
 import com.app.family_tree.dto.FamilyMembersRequestDTO;
 import com.app.family_tree.dto.FamilyMembersResponseDTO;
+import com.app.family_tree.model.FamilyDetails;
 import com.app.family_tree.model.FamilyMembers;
 import com.app.family_tree.repository.FamilyMembersRepository;
 import com.app.family_tree.repository.FamilyRepository;
@@ -48,10 +49,64 @@ public class FamilyMembersController {
 
         member.setId(request.getId());
         mapRequestToEntity(request,member);
+        FamilyMembers savedMember = familyMembersService.saveMember(member);
+        
+        return ResponseEntity.status(HttpStatus.CREATED).body(mapEntityToResponse(savedMember));
     }
 
-    private void mapRequestToEntity(FamilyMembersRequestDTO request, FamilyMembers member) {
-        
+    private FamilyMembersResponseDTO mapEntityToResponse(
+            FamilyMembers member) {
+
+        FamilyMembersResponseDTO response =
+                new FamilyMembersResponseDTO();
+
+        response.setId(member.getId());
+        response.setFirstName(member.getFirstName());
+        response.setLastName(member.getLastName());
+        response.setGender(member.getGender());
+        response.setDateOfBirth(member.getDateOfBirth());
+        response.setDateOfDeath(member.getDateOfDeath());
+        response.setOccupation(member.getOccupation());
+        response.setProfileImageUrl(member.getProfileImageUrl());
+
+
+    private void mapRequestToEntity(
+            FamilyMembersRequestDTO FamilyMembersRequestDTO request,
+            FamilyMembers member) {
+
+        member.setFirstName(request.getFirstName());
+        member.setLastName(request.getLastName());
+        member.setGender(request.getGender());
+        member.setDateOfBirth(request.getDateOfBirth());
+        member.setDateOfDeath(request.getDateOfDeath());
+        member.setOccupation(request.getOccupation());
+        member.setProfileImageUrl(request.getProfileImageUrl());
+
+        // Set family
+        FamilyDetails family = familyRepository.findById(request.getFamilyId())
+                .orElseThrow(() -> new RuntimeException("Family not found"));
+
+        member.setFamily(family);
+
+        // Set father
+        if (request.getFatherId() != null) {
+            FamilyMembers father = familyMembersRepository.findById(request.getFatherId())
+                    .orElseThrow(() -> new RuntimeException("Father not found"));
+
+            member.setFather(father);
+        } else {
+            member.setFather(null);
+        }
+
+        // Set mother
+        if (request.getMotherId() != null) {
+            FamilyMembers mother = familyMembersRepository.findById(request.getMotherId())
+                    .orElseThrow(() -> new RuntimeException("Mother not found"));
+
+            member.setMother(mother);
+        } else {
+            member.setMother(null);
+        }
     }
 
 }
