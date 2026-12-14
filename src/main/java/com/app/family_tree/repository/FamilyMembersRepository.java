@@ -7,16 +7,16 @@ import org.springframework.stereotype.Repository;
 import java.util.List;
 
 @Repository
-public interface FamilyMembersRepository extends JpaRepository<FamilyMembers, Long> {
+public interface FamilyMembersRepository extends JpaRepository<FamilyMembers, String> {
 
     // Finding family By Id
     List<FamilyMembers> findByFamilyId(Long familyId);
 
     //Finding Father By Id
-    List<FamilyMembers> findByFatherId(Long fatherId);
+    List<FamilyMembers> findByFatherId(String fatherId);
 
     //Finding Mother BY Id
-    List<FamilyMembers> findByMotherId(Long MotherId);
+    List<FamilyMembers> findByMotherId(String MotherId);
 
 
 }

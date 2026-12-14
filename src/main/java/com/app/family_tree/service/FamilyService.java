@@ -28,6 +28,18 @@ public class FamilyService {
         return familyRepository.findById(id).orElse(null);
     }
 
+
+    // Updating Family Details
+    public FamilyDetails updatedFamily(Long id, FamilyDetails updatedFamily){
+        FamilyDetails existingFamily = familyRepository.findById(id)
+                .orElseThrow(()-> new RuntimeException("family not found"));
+
+        existingFamily.setFamilyName(updatedFamily.getFamilyName());
+        existingFamily.setDescription(updatedFamily.getDescription());
+        existingFamily.setCreatedAt(updatedFamily.getCreatedAt());
+
+        return familyRepository.save(existingFamily);
+    }
     // Deleting family By Id
     public void deleteFamily(Long id){
         familyRepository.deleteById(id);

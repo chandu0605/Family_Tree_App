@@ -11,7 +11,8 @@ import java.util.Set;
 public class FamilyMembers {
 
     @Id
-    private long id;
+    @Column(length = 20, unique = true, nullable = false)
+    private String id;
 
     // Personal Details
     private String firstName;
@@ -68,11 +69,11 @@ public class FamilyMembers {
     }
 
     //Getter and Setters
-    public long getId() {
+    public String getId() {
         return id;
     }
 
-    public void setId(long id) {
+    public void setId(String id) {
         this.id = id;
     }
 

@@ -25,29 +25,29 @@ public class FamilyMembersService {
     }
 
     // Fetching Family Member details By Id
-    public Optional<FamilyMembers> getMemberById(Long id){
+    public Optional<FamilyMembers> getMemberById(String id){
         return familyMembersRepository.findById(id);
     }
 
-    // Fetch All family Mmebers by using family Id
+    // Fetch All family Members by using family Id
     public List<FamilyMembers> getMembersByFamilyId(Long familyId){
         return familyMembersRepository.findByFamilyId(familyId);
     }
 
 
     // Fetching children details by father id
-    public List<FamilyMembers> getChildrenByFatherId(Long fatherId){
+    public List<FamilyMembers> getChildrenByFatherId(String fatherId){
         return familyMembersRepository.findByFatherId(fatherId);
     }
 
     // fetching Children details By mother Id
-    public List<FamilyMembers> getChildrenByMotherId(Long motherId){
+    public List<FamilyMembers> getChildrenByMotherId(String motherId){
         return familyMembersRepository.findByMotherId(motherId);
     }
 
 
     // Updating Family Members Details
-    public FamilyMembers updatedMember(Long id, FamilyMembers updatedMember){
+    public FamilyMembers updatedMember(String id, FamilyMembers updatedMember){
         FamilyMembers existingMember = familyMembersRepository.findById(id)
                 .orElseThrow(()-> new RuntimeException("family member not found"));
 
@@ -64,7 +64,7 @@ public class FamilyMembersService {
 
 
     //deleting Family member by Id
-    public void deleteMember(Long id){
+    public void deleteMember(String id){
         familyMembersRepository.deleteById(id);
     }
 }
