@@ -45,7 +45,7 @@ public class FamilyController {
 
         existingFamily.setFamilyName(family.getFamilyName());
         existingFamily.setDescription(family.getDescription());
-        existingFamily.setCreatedAt(family.getCreatedAt());
+        existingFamily.setCreatedAt(family.getCreatedAt()); 
 
         return familyService.saveFamily(existingFamily);
     }

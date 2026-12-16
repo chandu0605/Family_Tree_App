@@ -73,6 +73,7 @@ public class FamilyMembers {
         return id;
     }
 
+
     public void setId(String id) {
         this.id = id;
     }
@@ -165,5 +166,8 @@ public class FamilyMembers {
         this.family = family;
     }
 
+    public void removeSpouse(FamilyMembers spouse) {
+        
+    }
 }
 

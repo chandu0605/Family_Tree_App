@@ -5,6 +5,8 @@ import java.util.Set;
 
 public class FamilyMembersRequestDTO {
 
+    private String id;
+
     private String firstName;
     private String lastName;
     private String gender;
@@ -20,6 +22,16 @@ public class FamilyMembersRequestDTO {
     private String motherId;
 
     private Set<String> spouseIds;
+
+    public void setId(String id) {
+        this.id = id;
+    }
+
+    public String getId() {
+        return id;
+    }
+
+
 
     public String getFirstName() {
         return firstName;
@@ -109,7 +121,5 @@ public class FamilyMembersRequestDTO {
         this.spouseIds = spouseIds;
     }
 
-    public String getId() {
-        return null;
-    }
+
 }

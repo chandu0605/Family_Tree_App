@@ -5,7 +5,7 @@ import java.util.Set;
 
 public class FamilyMembersResponseDTO {
 
-    private Long id;
+    private String id;
 
     private String firstName;
     private String lastName;
@@ -28,11 +28,11 @@ public class FamilyMembersResponseDTO {
     private Set<String> spouseIds;
     private Set<String> spouseNames;
 
-    public Long getId() {
+    public String getId() {
         return id;
     }
 
-    public void setId(Long id) {
+    public void setId(String id) {
         this.id = id;
     }
 
