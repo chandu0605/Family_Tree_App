@@ -1,6 +1,7 @@
 package com.app.family_tree.dto;
 
 import java.time.LocalDate;
+import java.util.List;
 import java.util.Set;
 
 public class FamilyMembersRequestDTO {
@@ -18,20 +19,22 @@ public class FamilyMembersRequestDTO {
     private String profileImageUrl;
 
     private Long familyId;
-    private String fatherId;
-    private String motherId;
+    private String parentId;
 
-    private Set<String> spouseIds;
+    private String spouseName;
 
-    public void setId(String id) {
-        this.id = id;
-    }
+    private List<String> childrenNames;
+
+    // Getters And Setters
+
 
     public String getId() {
         return id;
     }
 
-
+    public void setId(String id) {
+        this.id = id;
+    }
 
     public String getFirstName() {
         return firstName;
@@ -97,29 +100,27 @@ public class FamilyMembersRequestDTO {
         this.familyId = familyId;
     }
 
-    public String getFatherId() {
-        return fatherId;
+    public String getParentId() {
+        return parentId;
     }
 
-    public void setFatherId(String fatherId) {
-        this.fatherId = fatherId;
+    public void setParentId(String parentId) {
+        this.parentId = parentId;
     }
 
-    public String getMotherId() {
-        return motherId;
+    public String getSpouseName() {
+        return spouseName;
     }
 
-    public void setMotherID(String motherId) {
-        this.motherId = motherId;
+    public void setSpouseName(String spouseName) {
+        this.spouseName = spouseName;
     }
 
-    public Set<String> getSpouseIds() {
-        return spouseIds;
+    public List<String> getChildrenNames() {
+        return childrenNames;
     }
 
-    public void setSpouseIds(Set<String> spouseIds) {
-        this.spouseIds = spouseIds;
+    public void setChildrenNames(List<String> childrenNames) {
+        this.childrenNames = childrenNames;
     }
-
-
 }

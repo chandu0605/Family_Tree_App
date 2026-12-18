@@ -13,10 +13,7 @@ public interface FamilyMembersRepository extends JpaRepository<FamilyMembers, St
     List<FamilyMembers> findByFamilyId(Long familyId);
 
     //Finding Father By Id
-    List<FamilyMembers> findByFatherId(String fatherId);
-
-    //Finding Mother BY Id
-    List<FamilyMembers> findByMotherId(String MotherId);
-
+    List<FamilyMembers> findByParentId(String parentId);
+    
 
 }

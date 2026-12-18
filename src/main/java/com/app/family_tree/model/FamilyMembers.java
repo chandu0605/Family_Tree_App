@@ -1,5 +1,6 @@
 package com.app.family_tree.model;
 
+import com.fasterxml.jackson.annotation.JsonIgnore;
 import jakarta.persistence.*;
 
 import java.time.LocalDate;
@@ -31,48 +32,30 @@ public class FamilyMembers {
     private String profileImageUrl;
 
     @ManyToOne(fetch = FetchType.LAZY)
-    @JoinColumn(name = "father_id")
-    private FamilyMembers father;
-
-    @ManyToOne(fetch = FetchType.LAZY)
-    @JoinColumn(name = "mother_id")
-    private FamilyMembers mother;
-
-    //Spuose RelationShip
-    @ManyToMany(fetch = FetchType.LAZY)
-    @JoinTable(
-            name = "family_member_spose",
-            joinColumns = @JoinColumn(name = "member_id"),
-            inverseJoinColumns = @JoinColumn(name = "spose_id"),
-            uniqueConstraints = @UniqueConstraint(
-                    columnNames = {"member_id", "spose_id"}
-            )
-    )
-    private Set<FamilyMembers> spouses = new HashSet<>();
+    @JoinColumn(name = "father_id",nullable = true)
+    @JsonIgnore
+    private FamilyMembers parent;
 
     // family RelationShip
     @ManyToOne(fetch = FetchType.LAZY)
     @JoinColumn(name = "family_id",nullable = false)
+    @JsonIgnore
     private FamilyDetails family;
 
 
-    // ADding Spuse
-    public void addSpouse(FamilyMembers spouse){
-        if(spouse == null || spouse == this){
-            throw new IllegalArgumentException(
-                    "Invalid Spouse RelationShip"
-            );
-        }
-        this.spouses.add(spouse);
-        spouse.getSpouses().add(this);
+    private String spouseName;
+
+    public FamilyMembers(){
 
     }
 
+
     //Getter and Setters
+
+
     public String getId() {
         return id;
     }
-
 
     public void setId(String id) {
         this.id = id;
@@ -134,28 +117,12 @@ public class FamilyMembers {
         this.profileImageUrl = profileImageUrl;
     }
 
-    public FamilyMembers getFather() {
-        return father;
+    public FamilyMembers getParent() {
+        return parent;
     }
 
-    public void setFather(FamilyMembers father) {
-        this.father = father;
-    }
-
-    public FamilyMembers getMother() {
-        return mother;
-    }
-
-    public void setMother(FamilyMembers mother) {
-        this.mother = mother;
-    }
-
-    public Set<FamilyMembers> getSpouses() {
-        return spouses;
-    }
-
-    public void setSpouses(Set<FamilyMembers> spouses) {
-        this.spouses = spouses;
+    public void setParent(FamilyMembers parent) {
+        this.parent = parent;
     }
 
     public FamilyDetails getFamily() {
@@ -166,8 +133,12 @@ public class FamilyMembers {
         this.family = family;
     }
 
-    public void removeSpouse(FamilyMembers spouse) {
-        
+    public String getSpouseName() {
+        return spouseName;
+    }
+
+    public void setSpouseName(String spouseName) {
+        this.spouseName = spouseName;
     }
 }
 

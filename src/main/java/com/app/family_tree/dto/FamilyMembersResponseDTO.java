@@ -1,6 +1,7 @@
 package com.app.family_tree.dto;
 
 import java.time.LocalDate;
+import java.util.List;
 import java.util.Set;
 
 public class FamilyMembersResponseDTO {
@@ -19,14 +20,14 @@ public class FamilyMembersResponseDTO {
 
     private Long familyId;
 
-    private String fatherId;
-    private String fatherName;
+    private String parentId;
 
-    private String motherId;
-    private String motherName;
+    private String spouseName;
 
-    private Set<String> spouseIds;
-    private Set<String> spouseNames;
+    private List<String> childrenNames;
+
+    // Getters And Setters
+
 
     public String getId() {
         return id;
@@ -44,20 +45,20 @@ public class FamilyMembersResponseDTO {
         this.firstName = firstName;
     }
 
-    public String getLastName() {
-        return lastName;
-    }
-
-    public void setLastName(String lastName) {
-        this.lastName = lastName;
-    }
-
     public String getGender() {
         return gender;
     }
 
     public void setGender(String gender) {
         this.gender = gender;
+    }
+
+    public String getLastName() {
+        return lastName;
+    }
+
+    public void setLastName(String lastName) {
+        this.lastName = lastName;
     }
 
     public LocalDate getDateOfBirth() {
@@ -100,51 +101,27 @@ public class FamilyMembersResponseDTO {
         this.familyId = familyId;
     }
 
-    public String getFatherId() {
-        return fatherId;
+    public String getParentId() {
+        return parentId;
     }
 
-    public void setFatherId(String fatherId) {
-        this.fatherId = fatherId;
+    public void setParentId(String parentId) {
+        this.parentId = parentId;
     }
 
-    public String getFatherName() {
-        return fatherName;
+    public String getSpouseName() {
+        return spouseName;
     }
 
-    public void setFatherName(String fatherName) {
-        this.fatherName = fatherName;
+    public void setSpouseName(String spouseName) {
+        this.spouseName = spouseName;
     }
 
-    public String getMotherId() {
-        return motherId;
+    public List<String> getChildrenNames() {
+        return childrenNames;
     }
 
-    public void setMotherId(String motherId) {
-        this.motherId = motherId;
-    }
-
-    public String getMotherName() {
-        return motherName;
-    }
-
-    public void setMotherName(String motherName) {
-        this.motherName = motherName;
-    }
-
-    public Set<String> getSpouseIds() {
-        return spouseIds;
-    }
-
-    public void setSpouseIds(Set<String> spouseIds) {
-        this.spouseIds = spouseIds;
-    }
-
-    public Set<String> getSpouseNames() {
-        return spouseNames;
-    }
-
-    public void setSpouseNames(Set<String> spouseNames) {
-        this.spouseNames = spouseNames;
+    public void setChildrenNames(List<String> childrenNames) {
+        this.childrenNames = childrenNames;
     }
 }

@@ -14,6 +14,10 @@ public class FamilyMembersService {
     @Autowired
     private FamilyMembersRepository familyMembersRepository;
 
+    public FamilyMembersService(FamilyMembersRepository familyMembersRepository){
+        this.familyMembersRepository = familyMembersRepository;
+    }
+
     // Adding Family Member
     public FamilyMembers saveMember(FamilyMembers member){
         return familyMembersRepository.save(member);
@@ -35,14 +39,9 @@ public class FamilyMembersService {
     }
 
 
-    // Fetching children details by father id
-    public List<FamilyMembers> getChildrenByFatherId(String fatherId){
-        return familyMembersRepository.findByFatherId(fatherId);
-    }
-
-    // fetching Children details By mother Id
-    public List<FamilyMembers> getChildrenByMotherId(String motherId){
-        return familyMembersRepository.findByMotherId(motherId);
+    // Fetching children details by Parent id
+    public List<FamilyMembers> getChildrenByParentId(String fatherId){
+        return familyMembersRepository.findByParentId(fatherId);
     }
 
 
