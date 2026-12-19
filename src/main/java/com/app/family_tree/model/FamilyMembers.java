@@ -32,7 +32,7 @@ public class FamilyMembers {
     private String profileImageUrl;
 
     @ManyToOne(fetch = FetchType.LAZY)
-    @JoinColumn(name = "father_id",nullable = true)
+    @JoinColumn(name = "parentId",referencedColumnName="id",nullable = true)
     @JsonIgnore
     private FamilyMembers parent;
 
