@@ -27,9 +27,9 @@ public class UserController {
     @PostMapping("/register")
     public ResponseEntity<String> registerUser(@RequestBody UserRegisterDTO request){
 
-        System.out.println("Registration API called...");
+        //System.out.println("Registration API called...");
         User user = userService.registerUser(request);
-        System.out.println("User registered with ID: "+ user.getId());
+        //System.out.println("User registered with ID: "+ user.getId());
         return ResponseEntity
                 .status(HttpStatus.CREATED)
                 .body("User Registered Successfully.User ID: "+ user.getId());
