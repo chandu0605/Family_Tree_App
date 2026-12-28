@@ -1,0 +1,77 @@
+package com.app.family_tree.service;
+
+import com.app.family_tree.dto.FamilyAccessRequestDTO;
+import com.app.family_tree.model.FamilyAccess;
+import com.app.family_tree.model.FamilyDetails;
+import com.app.family_tree.model.User;
+import com.app.family_tree.repository.FamilyAccessRepository;
+import com.app.family_tree.repository.FamilyRepository;
+import com.app.family_tree.repository.UserRepository;
+import org.springframework.security.core.Authentication;
+import org.springframework.security.core.context.SecurityContextHolder;
+import org.springframework.stereotype.Service;
+
+@Service
+public class FamilyAccessService {
+
+    private final FamilyAccessRepository familyAccessRepository;
+    private final UserRepository userRepository;
+    private final FamilyRepository familyRepository;
+
+    public FamilyAccessService(
+            FamilyAccessRepository familyAccessRepository,
+            UserRepository userRepository,
+            FamilyRepository familyRepository){
+
+        this.familyAccessRepository = familyAccessRepository;
+        this.userRepository = userRepository;
+        this.familyRepository = familyRepository;
+    }
+
+    public String shareFamily(FamilyAccessRequestDTO request) {
+
+        // Verify Admin authority
+        Authentication authentication = SecurityContextHolder.getContext().getAuthentication();
+
+        boolean isAdmin = authentication.getAuthorities()
+                .stream()
+                .anyMatch(authority -> authority.getAuthority().equals("ROLE_ADMIN"));
+
+        if (!isAdmin) {
+            throw new RuntimeException("Only Admin can share family access");
+        }
+
+        // Find User By Email
+        User user = userRepository.findByEmail(
+                    request.getUserEmail())
+                .orElseThrow(() -> new RuntimeException("User not found"));
+
+        // Find family by ID
+        FamilyDetails family = familyRepository.findById(
+                        request.getFamilyId())
+                .orElseThrow(() -> new RuntimeException("Family not found"));
+
+        // Check duplicate access
+        if (familyAccessRepository
+                .existsByUserIdAndFamilyId(
+                        user.getId(), family.getId()))  {
+            throw new RuntimeException("This user already has access to this family");
+        }
+
+        // Create family access
+
+        FamilyAccess familyAccess = new FamilyAccess();
+
+        familyAccess.setUser(user);
+        familyAccess.setFamily(family);
+        familyAccess.setPermission(request.getPermission());
+
+        familyAccessRepository.save(familyAccess);
+
+        return "Family shared successFully with "
+                +user.getEmail()
+                + " as "
+                + request.getPermission();
+    }
+
+}
