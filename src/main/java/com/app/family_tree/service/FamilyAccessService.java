@@ -74,4 +74,47 @@ public class FamilyAccessService {
                 + request.getPermission();
     }
 
+
+    // Updating the family Members permission
+    public String updateFamilyPermission(FamilyAccessRequestDTO request) {
+
+        //verify the admin authority
+        Authentication authentication = SecurityContextHolder.getContext().getAuthentication();
+
+        boolean isAdmin = authentication.getAuthorities()
+                .stream()
+                .anyMatch(authority ->
+                        authority.getAuthority().equals("ROLe_ADMIN"));
+
+        if(!isAdmin) {
+            throw new RuntimeException("ONLY Admin can update family permission");
+        }
+
+        // Find User by email
+
+        User user = userRepository.findByEmail(
+                    request.getUserEmail())
+                    .orElseThrow(()->new RuntimeException("Family not Found"));
+
+        // Find By Family Id
+        FamilyDetails family = familyRepository.findById(
+                request.getFamilyId())
+                .orElseThrow(()->new RuntimeException("Family Not found"));
+
+
+        // Find existing family Access
+
+        FamilyAccess familyAccess = familyAccessRepository.findByUserIdAndFamilyId(
+                                        user.getId(), family.getId())
+                .orElseThrow(()->new RuntimeException("this user does not have access to this family"));
+
+
+        //Update Family permission
+
+        familyAccess.setPermission(request.getPermission());
+        familyAccessRepository.save(familyAccess);
+
+        return "Family permission update Successfully to "+request.getPermission();
+    }
+
 }

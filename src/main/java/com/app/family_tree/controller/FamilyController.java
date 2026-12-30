@@ -12,7 +12,7 @@ import java.util.List;
 public class FamilyController {
 
     @Autowired
-    private FamilyService familyService;
+    private FamilyService familyService;    
 
 
     // Adding  a family
