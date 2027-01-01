@@ -11,6 +11,8 @@ import org.springframework.security.core.Authentication;
 import org.springframework.security.core.context.SecurityContextHolder;
 import org.springframework.stereotype.Service;
 
+import java.util.List;
+
 @Service
 public class FamilyAccessService {
 
@@ -74,6 +76,27 @@ public class FamilyAccessService {
                 + request.getPermission();
     }
 
+    //Getting all family Members Permission
+    public List<FamilyAccess> getFamilyAccess(Long familyId) {
+
+        // Check Admin authority
+
+        Authentication authentication = SecurityContextHolder.getContext().getAuthentication();
+        boolean isAdmin = authentication.getAuthorities()
+                .stream()
+                .anyMatch(authority ->authority.getAuthority().equals("ROLE_ADMIN"));
+
+        if(!isAdmin) {
+            throw new RuntimeException("Only Admin can view family access details");
+        }
+
+        //Check Whether family exists
+        FamilyDetails family = familyRepository.findById(familyId).orElseThrow(()-> new RuntimeException("Family not Found"));
+
+        // Get all Users who have access to this family
+        return familyAccessRepository.findByFamilyId(family.getId());
+
+    }
 
     // Updating the family Members permission
     public String updateFamilyPermission(FamilyAccessRequestDTO request) {
@@ -81,10 +104,15 @@ public class FamilyAccessService {
         //verify the admin authority
         Authentication authentication = SecurityContextHolder.getContext().getAuthentication();
 
+        System.out.println("Logged-in user: " + authentication.getName());
+
+        System.out.println("User authorities: "  + authentication.getAuthorities());
+
+
         boolean isAdmin = authentication.getAuthorities()
                 .stream()
                 .anyMatch(authority ->
-                        authority.getAuthority().equals("ROLe_ADMIN"));
+                        authority.getAuthority().equals("ROLE_ADMIN"));
 
         if(!isAdmin) {
             throw new RuntimeException("ONLY Admin can update family permission");
