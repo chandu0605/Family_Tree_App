@@ -145,4 +145,35 @@ public class FamilyAccessService {
         return "Family permission update Successfully to "+request.getPermission();
     }
 
+    // Deleting the family members access
+
+    public String removeFamilyAccess(Long userId, Long familyId) {
+
+        // 1. verify admin Authority
+        Authentication authentication = SecurityContextHolder.getContext().getAuthentication();
+
+        boolean isAdmin = authentication.getAuthorities()
+                .stream()
+                .anyMatch(authority -> "ROLE_ADMIN".equals(authority.getAuthority()));
+
+        if(!isAdmin) {
+            throw new RuntimeException("Only Admin can remove family Access");
+        }
+
+        //2. Check whether user exists
+        User user = userRepository.findById(userId).orElseThrow(()->new RuntimeException("User not found"));
+
+        //3 Check wether family exists
+        FamilyDetails family = familyRepository.findById(familyId).orElseThrow(()-> new RuntimeException("family Not found"));
+
+        // 4 Check whether access exist
+        FamilyAccess familyAccess = familyAccessRepository.findByUserIdAndFamilyId(user.getId(), family.getId())
+                .orElseThrow(()->new RuntimeException("User does not have access to this family"));
+
+        // 5 Remove family access
+        familyAccessRepository.delete(familyAccess);
+
+        return "Family access removed successfully for "+user.getEmail();
+    }
+
 }

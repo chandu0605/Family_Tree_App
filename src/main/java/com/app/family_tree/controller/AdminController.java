@@ -18,6 +18,7 @@ public class AdminController {
         this.familyAccessService = familyAccessService;
     }
 
+    //Giving the access to the user
     @PostMapping("/share-family")
     public ResponseEntity<String> shareFamily(@RequestBody FamilyAccessRequestDTO request) {
 
@@ -35,11 +36,21 @@ public class AdminController {
         return ResponseEntity.ok(response);
     }
 
+    //Updating the family access
     @PutMapping("/update-family-permission")
     public ResponseEntity<String> updateFamilyPermission(@RequestBody FamilyAccessRequestDTO request) {
 
         System.out.println("PUT UPDATE PERMISSION CONTROLLER ENTERED");
         String response = familyAccessService.updateFamilyPermission(request);
+
+        return ResponseEntity.ok(response);
+    }
+    
+    // Deleting the family members acccess
+    @DeleteMapping("/remove-family-access")
+    public ResponseEntity<String> removeFamilyAccess(@RequestParam Long userId, @RequestParam Long familyId) {
+
+        String response = familyAccessService.removeFamilyAccess(userId, familyId);
 
         return ResponseEntity.ok(response);
     }
